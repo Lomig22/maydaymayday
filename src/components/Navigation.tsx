@@ -152,7 +152,7 @@ export default function Navigation() {
                         transition={{ duration: 0.15 }}
                         className="absolute top-full left-0 mt-1 w-48 bg-white rounded-xl shadow-lg border border-[var(--slate-100)] py-2 overflow-hidden"
                       >
-                        {link.children.map((child) => (
+                        {link.children?.map((child) => (
                           <Link
                             key={child.href}
                             href={child.href}
@@ -268,7 +268,7 @@ export default function Navigation() {
                             exit={{ opacity: 0, height: 0 }}
                             className="pl-4 space-y-1"
                           >
-                            {link.children.map((child) => (
+                            {link.children?.map((child) => (
                               <Link
                                 key={child.href}
                                 href={child.href}
