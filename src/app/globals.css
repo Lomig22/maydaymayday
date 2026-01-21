@@ -1,26 +1,135 @@
 @import "tailwindcss";
 
 :root {
+  /* Couleurs principales - Palette institutionnelle santé */
+  --primary-900: #0c2340;
+  --primary-800: #0f3460;
+  --primary-700: #1a4b7c;
+  --primary-600: #2563a8;
+  --primary-500: #3b82c4;
+  --primary-400: #5a9fd4;
+  --primary-300: #8bbde5;
+  --primary-200: #bdd8f2;
+  --primary-100: #e3f0fa;
+  --primary-50: #f0f7fd;
+
+  /* Gris bleutés */
+  --slate-900: #1e2a3b;
+  --slate-800: #2d3e50;
+  --slate-700: #415163;
+  --slate-600: #566778;
+  --slate-500: #6b7d8f;
+  --slate-400: #8a99a8;
+  --slate-300: #b0bbc6;
+  --slate-200: #d4dbe3;
+  --slate-100: #edf1f5;
+  --slate-50: #f7f9fb;
+
+  /* Accents état urgences */
+  --status-available: #22c55e;
+  --status-moderate: #f59e0b;
+  --status-busy: #ef4444;
+  --status-critical: #1f2937;
+
+  /* Backgrounds */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1e2a3b;
+  --surface: #f7f9fb;
+  --surface-elevated: #ffffff;
+
+  /* Typography */
+  --font-heading: var(--font-plus-jakarta);
+  --font-body: var(--font-dm-sans);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary-900: var(--primary-900);
+  --color-primary-800: var(--primary-800);
+  --color-primary-700: var(--primary-700);
+  --color-primary-600: var(--primary-600);
+  --color-primary-500: var(--primary-500);
+  --color-primary-400: var(--primary-400);
+  --color-primary-300: var(--primary-300);
+  --color-primary-200: var(--primary-200);
+  --color-primary-100: var(--primary-100);
+  --color-primary-50: var(--primary-50);
+  --color-slate-900: var(--slate-900);
+  --color-slate-800: var(--slate-800);
+  --color-slate-700: var(--slate-700);
+  --color-slate-600: var(--slate-600);
+  --color-slate-500: var(--slate-500);
+  --color-slate-400: var(--slate-400);
+  --color-slate-300: var(--slate-300);
+  --color-slate-200: var(--slate-200);
+  --color-slate-100: var(--slate-100);
+  --color-slate-50: var(--slate-50);
+  --color-status-available: var(--status-available);
+  --color-status-moderate: var(--status-moderate);
+  --color-status-busy: var(--status-busy);
+  --color-status-critical: var(--status-critical);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+/* Selection styles */
+::selection {
+  background-color: var(--primary-200);
+  color: var(--primary-900);
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+}
+
+/* Smooth scroll anchor offset for fixed header */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--slate-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--slate-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--slate-400);
 }
